@@ -16,10 +16,12 @@ def style(t):
             ".b{font-weight:600;letter-spacing:-.2px}.i{fill:" + t["muted"] + "}</style>")
 
 
-def header(t):
+def header(t, mode):
     h = CFG["header"]
+    # Logo, dosyadaki şekiller olarak başlığa gömülür (SVG içinden dış dosya yüklenemez).
+    logo = (ROOT / h["logo"].format(mode=mode)).read_text().split("</title>")[1].replace("</svg>", "").strip()
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 176" role="img" aria-label="{escape(h["name"])}">{style(t)}'
-            f'<text x="0" y="72" class="f" font-size="56" font-weight="700" letter-spacing="-1.4">{escape(h["name"])}</text>'
+            f'<g transform="translate(-4.6 0) scale(.328)">{logo}</g>'
             f'<text x="1" y="118" class="f" font-size="20" font-weight="500" letter-spacing="-.2">{escape(h["tagline"])}</text>'
             f'<text x="1" y="150" font-size="15">{escape(h["sub"])}</text></svg>')
 
@@ -155,7 +157,7 @@ def main():
     out.mkdir(exist_ok=True)
     user, h, ct = CFG["user"], CFG["header"], CFG["contact"]
     for mode, t in CFG["themes"].items():
-        (out / f"header-{mode}.svg").write_text(header(t))
+        (out / f"header-{mode}.svg").write_text(header(t, mode))
         for s in CFG["sections"]:
             for name, desc, lang, *url in s["repos"]:
                 (out / f"{name.lower()}-{mode}.svg").write_text(card(t, name, desc, lang, *url))

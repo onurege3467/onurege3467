@@ -2,7 +2,7 @@
   "user": "onurege3467",
   "assetBase": "https://raw.githubusercontent.com/onurege3467/onurege3467/main/assets/",
   "header": {
-    "name": "Onurege",
+    "name": "Onurege", "logo": "logo/horizontal-{mode}.svg",
     "tagline": "空 — the space between commits is where thinking happens.",
     "sub": "Full-stack developer · Northern Cyprus · small libraries, few dependencies"
   },
